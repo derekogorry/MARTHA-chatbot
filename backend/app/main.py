@@ -28,3 +28,8 @@ app.include_router(chat_router)
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
+
+from app.core.ratelimit import install_rate_limit
+install_rate_limit(app)
+

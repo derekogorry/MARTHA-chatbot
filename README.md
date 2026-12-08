@@ -102,9 +102,10 @@ python -m pytest -q
 - Two MARTA pages (Ride with Respect, Mobility) load their text with JavaScript and can't be fetched automatically.
 - The internal handbook is a fictional stand-in.
 - SQLite and a local Chroma folder suit a demo, not production scale.
-- Per-user rate limiting and a daily spending cap are being added in Phase 6.
+- Rate limits (per session, per IP, and a global daily cap on questions) are kept in memory, so they reset when the server restarts and are not shared between multiple server processes.
 
 ## Tech
 
 React 19, TypeScript, Vite 6, Tailwind v4, FastAPI, SQLAlchemy + SQLite, argon2, JWT in an httpOnly cookie,
 OpenAI embeddings and chat, ChromaDB.
+
